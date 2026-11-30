@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creativo.ai · Edición de video</title>
+<meta name="description" content="Edición de video con motion graphics, color y diseño sonoro. Entrega en 2 días. Desde $18.000.">
+<meta name="theme-color" content="#060b1a">
+<meta property="og:title" content="Creativo.ai · Edición de video">
+<meta property="og:description" content="Videos que nadie salta. Entrega en 2 días, desde $18.000.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎬</text></svg>">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#060b1a; --bg2:#0a1330;
+    --tinta:#eaf0ff; --suave:#93a3c6; --tenue:#5d6b8f;
+    --acento:#5b8cff; --acento2:#8ab4ff;
+    --linea:rgba(140,170,255,.14);
+    --tarjeta:rgba(255,255,255,.035);
+    --radio:18px;
+    --ancho:1120px;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.55; letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* resplandores de fondo */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(90rem 55rem at 78% -12%, #16307a 0%, transparent 58%),
+      radial-gradient(60rem 40rem at 5% 8%, #0e2358 0%, transparent 62%),
+      linear-gradient(180deg,#060b1a 0%,#070d22 45%,#050912 100%);
+  }
+  .env{width:min(100% - 40px,var(--ancho)); margin-inline:auto}
+  a{color:inherit}
+
+  /* ---------------- barra ---------------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(150%) blur(14px);
+    -webkit-backdrop-filter:saturate(150%) blur(14px);
+    background:rgba(6,11,26,.72); border-bottom:1px solid var(--linea);
+    padding-top:env(safe-area-inset-top);
+  }
+  .barra{display:flex; align-items:center; justify-content:space-between; height:58px}
+  .marca{display:flex; align-items:center; gap:9px; font-weight:750; letter-spacing:-.03em; font-size:17px; text-decoration:none}
+  .punto{width:9px;height:9px;border-radius:50%;background:var(--acento);box-shadow:0 0 14px var(--acento)}
+  .nav{display:none; gap:28px; font-size:14px; color:var(--suave)}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--tinta)}
+  .barra .wa{
+    display:inline-flex; align-items:center; gap:7px;
+    background:#3f78ff; color:#fff; text-shadow:0 0 9px rgba(255,255,255,.6); text-decoration:none;
+    font-weight:700; font-size:13.5px; padding:9px 15px; border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* ---------------- hero ---------------- */
+  .hero{padding:44px 0 8px}
+  .ceja{
+    font-size:11px; letter-spacing:.19em; text-transform:uppercase;
+    color:var(--acento2); font-weight:700; margin-bottom:16px;
+  }
+  .lema{
+    margin:0 0 18px; font-weight:800; letter-spacing:-.045em; line-height:1.02;
+    font-size:clamp(38px,10.5vw,74px);
+  }
+  .lema em{font-style:italic; color:var(--acento2); font-weight:700}
+  .bajada{color:var(--suave); font-size:clamp(15px,4.1vw,18px); max-width:38ch; margin:0 0 26px}
+  .bajada b{color:var(--tinta); font-weight:650}
+  .botones{display:flex; flex-direction:column; gap:11px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    padding:16px 22px; border-radius:14px; text-decoration:none;
+    font-weight:700; font-size:16px; border:1px solid transparent;
+  }
+  .btn.p{background:#3f78ff; color:#fff; text-shadow:0 0 10px rgba(255,255,255,.65); box-shadow:0 12px 34px -12px rgba(91,140,255,.85)}
+  .btn.s{background:var(--tarjeta); border-color:var(--linea); color:var(--tinta)}
+  .btn:active{transform:translateY(1px)}
+
+  .cifras{display:flex; gap:26px; margin-top:30px; flex-wrap:wrap}
+  .cifra b{display:block; font-size:23px; font-weight:800; letter-spacing:-.03em}
+  .cifra span{font-size:12.5px; color:var(--tenue)}
+
+  /* ---------------- rubros ---------------- */
+  .rubros{
+    margin-top:38px; border-top:1px solid var(--linea); border-bottom:1px solid var(--linea);
+    overflow:hidden; padding:13px 0;
+  }
+  .cinta{
+    display:flex; gap:34px; white-space:nowrap; width:max-content;
+    animation:correr 26s linear infinite;
+    font-size:11.5px; letter-spacing:.17em; text-transform:uppercase; color:var(--tenue); font-weight:700;
+  }
+  .cinta span::after{content:"·"; margin-left:34px; color:var(--acento); opacity:.5}
+  @keyframes correr{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.cinta{animation:none; overflow-x:auto}}
+
+  /* ---------------- secciones ---------------- */
+  section{padding:56px 0}
+  #trabajos{padding-top:30px}
+  #planes{padding-top:24px}
+  .titulo{font-size:clamp(27px,7.4vw,44px); font-weight:800; letter-spacing:-.04em; line-height:1.06; margin:0 0 10px}
+  .titulo em{font-style:italic; color:var(--acento2)}
+  .sub{color:var(--suave); margin:0 0 26px; font-size:15.5px; max-width:46ch}
+  .sub:has(+ .express){margin-bottom:14px}
+  .express{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%; min-height:44px; margin:0 0 22px; padding:9px 14px; border-radius:999px;
+    line-height:1.25; text-align:center;
+    font-size:clamp(12px,3.7vw,15px); font-weight:800; color:#141000;
+    background:#ffd21f; box-shadow:0 8px 24px -10px rgba(255,210,31,.8);
+  }
+  @media (min-width:820px){
+    .express{display:inline-flex; width:auto; padding:9px 18px}
+  }
+  .express::before{
+    content:""; display:block; flex:none; width:9px; height:9px; border-radius:50%; background:#0a8a3a;
+    -webkit-animation:radar 1.6s ease-out infinite; animation:radar 1.6s ease-out infinite;
+  }
+  @keyframes radar{
+    0%{box-shadow:0 0 0 0 rgba(10,138,58,.75)}
+    100%{box-shadow:0 0 0 10px rgba(10,138,58,0)}
+  }
+  @media (prefers-reduced-motion:reduce){.express::before{animation:none}}
+  .etiq{font-size:11px; letter-spacing:.19em; text-transform:uppercase; color:var(--tenue); font-weight:700; margin-bottom:12px}
+
+  /* trabajos: carrusel horizontal con scroll-snap (nativo en celular) */
+  .carril{
+    display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:2px 20px 18px; margin-inline:-20px;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .carril::-webkit-scrollbar{display:none}
+  .pieza{
+    cursor:pointer; scroll-snap-align:center; flex:0 0 58%; max-width:230px;
+    border-radius:var(--radio); overflow:hidden; text-decoration:none;
+    border:1px solid var(--linea); background:var(--tarjeta);
+    display:flex; flex-direction:column;
+  }
+  .lienzo{
+    aspect-ratio:9/16; position:relative; display:flex; align-items:flex-end; padding:15px;
+    background:linear-gradient(160deg,#1b3a86,#0d1c46);
+  }
+  .lienzo::after{
+    content:""; position:absolute; inset:auto 0 0 0; height:58%;
+    background:linear-gradient(180deg,transparent,rgba(4,9,28,.82));
+  }
+  .lienzo .rotulo{
+    position:relative; z-index:2; font-weight:800; letter-spacing:-.03em;
+    font-size:17px; line-height:1.15;
+  }
+  .lienzo .poster{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .lienzo video{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#04091c;
+  }
+  .pieza.sonando .poster,
+  .pieza.sonando .play,
+  .pieza.sonando .rotulo,
+  .pieza.sonando .lienzo::after{opacity:0; pointer-events:none}
+  .pieza .rubro{
+    position:absolute; top:14px; left:14px;
+    font-size:10px; letter-spacing:.15em; text-transform:uppercase; font-weight:800;
+    background:rgba(4,9,28,.62); border:1px solid var(--linea);
+    padding:6px 10px; border-radius:999px; color:var(--acento2);
+    backdrop-filter:blur(8px);
+  }
+  .play{
+    position:absolute; inset:0; margin:auto; width:56px; height:56px; border-radius:50%;
+    border:0; padding:0; cursor:pointer;
+    background:rgba(255,255,255,.94); display:grid; place-items:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  .play::after{content:""; border-left:15px solid #0a1330; border-top:9px solid transparent; border-bottom:9px solid transparent; margin-left:4px}
+  .pieza .pie{padding:14px 16px 16px}
+  .pieza h3{margin:0 0 4px; font-size:15.5px; font-weight:700; letter-spacing:-.02em}
+  .pieza p{margin:0; font-size:13px; color:var(--tenue); line-height:1.45}
+  .desliza{font-size:12.5px; color:var(--tenue); display:flex; align-items:center; gap:7px; margin-top:-6px}
+
+  /* cupos de entrega express: el numero (data-cupos) se actualiza a mano */
+  .cupos{
+    display:flex; align-items:center; gap:13px; margin-top:26px; padding:14px 16px; border-radius:16px;
+    background:rgba(255,210,31,.09); border:1px solid rgba(255,210,31,.4);
+  }
+  .cupos::before{
+    content:""; display:block; flex:none; width:10px; height:10px; margin-left:3px; border-radius:50%; background:#2fd16f;
+    -webkit-animation:radar2 1.6s ease-out infinite; animation:radar2 1.6s ease-out infinite;
+  }
+  @keyframes radar2{
+    0%{box-shadow:0 0 0 0 rgba(47,209,111,.7)}
+    100%{box-shadow:0 0 0 11px rgba(47,209,111,0)}
+  }
+  @media (prefers-reduced-motion:reduce){.cupos::before{animation:none}}
+  .cupos b{display:block; text-wrap:balance; font-size:clamp(14px,4.2vw,17px); font-weight:800; letter-spacing:-.02em; line-height:1.25}
+  .cupos b i{font-style:normal; color:#ffd21f; font-variant-numeric:tabular-nums}
+  .cupos span{display:block; font-size:12.5px; color:var(--suave); line-height:1.35; margin-top:2px}
+  @media (min-width:820px){.cupos{width:fit-content; padding:14px 22px 14px 18px}}
+
+  /* linea de tiempo del encargo */
+  .ruta{margin-top:30px}
+  .ruta ol{list-style:none; margin:0; padding:0; display:grid; gap:0}
+  .ruta li{position:relative; padding:0 0 15px 36px}
+  .ruta li:last-child{padding-bottom:0}
+  .ruta li::before{content:""; position:absolute; left:11px; top:4px; bottom:-4px; width:2px; background:var(--linea)}
+  .ruta li:last-child::before{display:none}
+  .ruta .n{
+    position:absolute; left:0; top:0; width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
+    background:#0c1738; color:var(--acento2); font-weight:800; font-size:12px; border:1px solid rgba(91,140,255,.45);
+  }
+  .ruta li:last-child .n{background:#ffd21f; color:#141000; border-color:#ffd21f}
+  .ruta b{display:block; font-size:14px; font-weight:700; letter-spacing:-.02em; line-height:1.3; padding-top:2px}
+  .ruta span.t{display:block; font-size:12.5px; color:var(--tenue); line-height:1.4; margin-top:1px}
+  @media (min-width:820px){
+    .ruta{margin-top:40px}
+    .ruta ol{grid-template-columns:repeat(6,1fr); gap:18px}
+    .ruta li{padding:36px 0 0}
+    .ruta li::before{left:0; right:-18px; top:11px; bottom:auto; width:auto; height:2px}
+  }
+
+  /* planes */
+  .planes{display:grid; gap:13px}
+  .plan{
+    border:1px solid var(--linea); background:var(--tarjeta); border-radius:var(--radio);
+    padding:22px;
+  }
+  .plan.destacado{border-color:rgba(91,140,255,.5); background:linear-gradient(180deg,rgba(91,140,255,.11),rgba(91,140,255,.03))}
+  .plan .nom{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--acento2); font-weight:800}
+  .plan .precio{font-size:34px; font-weight:800; letter-spacing:-.045em; margin:8px 0 2px}
+  .plan .precio small{font-size:14px; font-weight:600; color:var(--tenue); letter-spacing:0}
+  .plan p{margin:8px 0 0; color:var(--suave); font-size:14.5px}
+  .plan p.mini{margin:6px 0 0; color:var(--acento2); font-size:13px; font-weight:650}
+  .cinta2{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    background:var(--acento); color:#04091c; padding:4px 9px; border-radius:999px; margin-bottom:10px}
+  .nota{margin-top:16px; font-size:13.5px; color:var(--tenue)}
+
+  /* proceso */
+  .pasos{display:grid; gap:2px; border:1px solid var(--linea); border-radius:var(--radio); overflow:hidden}
+  .paso{display:flex; gap:15px; padding:18px 18px; background:var(--tarjeta); align-items:flex-start}
+  .paso .n{
+    flex:0 0 27px; height:27px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(91,140,255,.16); color:var(--acento2); font-weight:800; font-size:13px;
+    border:1px solid rgba(91,140,255,.3);
+  }
+  .paso b{display:block; font-size:15px; font-weight:700; margin-bottom:2px; letter-spacing:-.02em}
+  .paso span{font-size:13.5px; color:var(--tenue); line-height:1.5}
+
+  /* cierre */
+  .cierre{
+    border:1px solid var(--linea); border-radius:26px; padding:34px 24px; text-align:center;
+    background:linear-gradient(180deg,rgba(91,140,255,.14),rgba(91,140,255,.02));
+  }
+  .cierre h2{font-size:clamp(25px,7vw,38px); font-weight:800; letter-spacing:-.04em; margin:0 0 10px; line-height:1.1}
+  .cierre p{color:var(--suave); margin:0 0 22px; font-size:15.5px}
+
+  footer{border-top:1px solid var(--linea); padding:26px 0 calc(30px + env(safe-area-inset-bottom)); color:var(--tenue); font-size:13px}
+  .pieflex{display:flex; flex-direction:column; gap:6px}
+
+  /* barra fija de WhatsApp en celular */
+  .fija{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    padding:10px 20px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(6,11,26,0),rgba(6,11,26,.93) 32%);
+  }
+  .fija .btn{width:100%}
+  body{padding-bottom:86px}
+
+  /* ---------------- escritorio ---------------- */
+  @media (min-width:820px){
+    body{padding-bottom:0}
+    .fija{display:none}
+    .nav{display:flex}
+    .hero{padding:76px 0 20px}
+    .heroGrid{display:grid; grid-template-columns:1.08fr .92fr; gap:56px; align-items:center}
+    .botones{flex-direction:row}
+    .btn{padding:15px 26px}
+    .pieza{flex:0 0 240px}
+    .planes{grid-template-columns:repeat(3,1fr)}
+    .pasos{grid-template-columns:repeat(2,1fr); gap:1px}
+    section{padding:82px 0}
+    #trabajos{padding-top:52px}
+    #planes{padding-top:40px}
+    .cierre{padding:56px}
+  }
+  /* marco visual del hero, solo escritorio */
+  .marco{display:none}
+  @media (min-width:820px){
+    .marco{
+      display:block; aspect-ratio:4/5; border-radius:24px; border:1px solid var(--linea);
+      background:
+        radial-gradient(30rem 20rem at 70% 10%, rgba(91,140,255,.35), transparent 60%),
+        linear-gradient(160deg,#12245c,#0a1330);
+      position:relative; overflow:hidden;
+    }
+    .marco .tag{
+      position:absolute; padding:9px 14px; border-radius:12px; font-size:12.5px; font-weight:700;
+      background:rgba(4,9,28,.72); border:1px solid var(--linea); backdrop-filter:blur(10px);
+      color:var(--tinta);
+    }
+    .marco .t1{top:9%; left:8%}
+    .marco .t2{top:44%; right:8%; color:var(--acento2)}
+    .marco .t3{bottom:11%; left:12%}
+    .marco .grande{
+      position:absolute; inset:auto 0 32% 0; text-align:center;
+      font-size:60px; font-weight:800; letter-spacing:-.05em; color:rgba(255,255,255,.08);
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="env barra">
+    <a class="marca" href="#"><span class="punto"></span>Creativo.ai</a>
+    <nav class="nav">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#planes">Planes</a>
+      <a href="#proceso">Proceso</a>
+    </nav>
+    <a class="wa" href="https://wa.me/573124769544?text=Dani%2C%20ya%20vi%20tu%20portafolio%20y%20quiero%20que%20trabajemos%20juntos%2C%20dime%20el%20paso%20a%20seguir" target="_blank" rel="noopener">Quiero mi video</a>
+  </div>
+</header>
+
+<main>
+
+<section id="trabajos">
+  <div class="env">
+    <div class="etiq">Trabajos</div>
+    <h1 class="titulo">Así <em>edito</em>.</h1>
+    <p class="sub">Una pieza por estilo. Deslízalas y mira cuál se parece a lo que necesitas.</p>
+    <p class="express">Entrega express hasta el mismo día</p>
+  </div>
+  <div class="env" style="width:100%;max-width:none;padding:0">
+    <div class="carril env" style="width:min(100%,var(--ancho))">
+      <article class="pieza" data-video="videos/marca-secreto.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/marca-secreto.jpg" alt="Hook y remate" loading="lazy" width="440" height="782">
+          <span class="rubro">Marca personal</span>
+          <button class="play" aria-label="Reproducir Hook y remate"></button>
+          <span class="rotulo">Hook y remate</span>
+        </div>
+        <div class="pie"><p>Los dos primeros segundos deciden todo. Acá el gancho abre y el cierre invita a comentar.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/salud-foliculitis.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/salud-foliculitis.jpg" alt="Ciencia que se entiende" loading="lazy" width="440" height="782">
+          <span class="rubro">Marca personal</span>
+          <button class="play" aria-label="Reproducir Ciencia que se entiende"></button>
+          <span class="rotulo">Ciencia que se entiende</span>
+        </div>
+        <div class="pie"><p>Pantalla verde, ilustraciones propias y zooms suaves. Cada término médico aparece justo cuando la doctora lo dice.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/empresarial-pensiones.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/empresarial-pensiones.jpg" alt="Asesoría que da confianza" loading="lazy" width="440" height="782">
+          <span class="rubro">Empresarial</span>
+          <button class="play" aria-label="Reproducir Asesoría que da confianza"></button>
+          <span class="rotulo">Asesoría que da confianza</span>
+        </div>
+        <div class="pie"><p>Una firma explicando un trámite complejo en 30 segundos. Títulos elegantes, cortes limpios y un cierre que invita a escribir.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/publicitario-sala-ordeno.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/publicitario-sala-ordeno.jpg" alt="Obra que vende sola" loading="lazy" width="440" height="782">
+          <span class="rubro">Video publicitario</span>
+          <button class="play" aria-label="Reproducir Obra que vende sola"></button>
+          <span class="rotulo">Obra que vende sola</span>
+        </div>
+        <div class="pie"><p>Fotos de la obra y clips de celular convertidos en un anuncio con locución, logo animado y música llanera.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/javi-dontstart.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/javi-dontstart.jpg" alt="Tipografía con carácter" loading="lazy" width="440" height="782">
+          <span class="rubro">Marca personal</span>
+          <button class="play" aria-label="Reproducir Tipografía con carácter"></button>
+          <span class="rotulo">Tipografía con carácter</span>
+        </div>
+        <div class="pie"><p>Un solo color de marca y cada idea en letra gigante, al ritmo de la voz. Para un canal que quiere verse distinto.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/marca-contabilidad.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/marca-contabilidad.jpg" alt="Explicar sin aburrir" loading="lazy" width="440" height="782">
+          <span class="rubro">Marca personal</span>
+          <button class="play" aria-label="Reproducir Explicar sin aburrir"></button>
+          <span class="rotulo">Explicar sin aburrir</span>
+        </div>
+        <div class="pie"><p>Gráficos que sostienen la idea mientras habla. El texto entra justo cuando hace falta, ni antes ni después.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/promocional-cuatrimotos.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/promocional-cuatrimotos.jpg" alt="Aventura que se siente" loading="lazy" width="440" height="782">
+          <span class="rubro">Video promocional</span>
+          <button class="play" aria-label="Reproducir Aventura que se siente"></button>
+          <span class="rotulo">Aventura que se siente</span>
+        </div>
+        <div class="pie"><p>Clips de celular convertidos en promo: color por objeto, locución con energía y el motor rugiendo en cada corte.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/evento-apagon.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/evento-apagon.jpg" alt="La noche, contada" loading="lazy" width="440" height="782">
+          <span class="rubro">Eventos</span>
+          <button class="play" aria-label="Reproducir La noche, contada"></button>
+          <span class="rotulo">La noche, contada</span>
+        </div>
+        <div class="pie"><p>Aftermovie con ritmo de la música. Cortes al golpe y color que respeta las luces del lugar.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/evento-teaser.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/evento-teaser.jpg" alt="Teaser que genera espera" loading="lazy" width="440" height="782">
+          <span class="rubro">Eventos</span>
+          <button class="play" aria-label="Reproducir Teaser que genera espera"></button>
+          <span class="rotulo">Teaser que genera espera</span>
+        </div>
+        <div class="pie"><p>Pieza corta de expectativa. Muestra lo justo para que la gente pregunte cuándo es.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/marca-claude.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/marca-claude.jpg" alt="Tutorial que retiene" loading="lazy" width="440" height="782">
+          <span class="rubro">Educativo</span>
+          <button class="play" aria-label="Reproducir Tutorial que retiene"></button>
+          <span class="rotulo">Tutorial que retiene</span>
+        </div>
+        <div class="pie"><p>Formato de enseñanza con subtítulos y apoyos visuales para que nadie se pierda a mitad.</p></div>
+      </article>
+      <article class="pieza" data-video="videos/evento-afterset.mp4">
+        <div class="lienzo">
+          <img class="poster" src="posters/evento-afterset.jpg" alt="Resumen que da envidia" loading="lazy" width="440" height="782">
+          <span class="rubro">Eventos</span>
+          <button class="play" aria-label="Reproducir Resumen que da envidia"></button>
+          <span class="rotulo">Resumen que da envidia</span>
+        </div>
+        <div class="pie"><p>Ambiente, gente y producto en 30 segundos. Pensado para que el que no fue quiera ir.</p></div>
+      </article>
+    </div>
+    <div class="env desliza">Desliza para ver más →</div>
+  </div>
+  <div class="env"><div class="cupos">
+    <div><b>Quedan <i data-cupos="10">10</i> cupos de entrega express hoy</b><span>Escríbeme ahora y tu video puede estar listo hoy mismo.</span></div>
+  </div></div>
+  <div class="env ruta">
+    <div class="etiq">Así funciona, paso a paso</div>
+    <ol>
+        <li><span class="n">1</span><b>Me escribes</b><span class="t">Me cuentas qué video necesitas y me pasas el material.</span></li>
+        <li><span class="n">2</span><b>Contrato y cuenta de cobro</b><span class="t">Te llegan con el precio y lo que incluye tu video.</span></li>
+        <li><span class="n">3</span><b>Haces el abono</b><span class="t">Con eso arranca la edición.</span></li>
+        <li><span class="n">4</span><b>Recibes tu video</b><span class="t">Te llega un enlace para verlo. Hasta 3 cambios sin costo.</span></li>
+        <li><span class="n">5</span><b>Lo apruebas</b><span class="t">Cuando quede como lo pensaste, das el visto bueno.</span></li>
+        <li><span class="n">6</span><b>Se cierra la entrega</b><span class="t">Pagas el saldo y te quedas con el video final.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="planes">
+  <div class="env">
+    <div class="etiq">Planes</div>
+    <h2 class="titulo">Precio claro, <em>sin sorpresas</em>.</h2>
+    <p class="sub">Arrancas con un abono: $9.000 en el Sencillo, $15.000 en el Reel y $50.000 en el paquete de 10. El resto lo pagas cuando apruebes, no antes.</p>
+    <div class="planes">
+      <div class="plan">
+        <div class="nom">Reel</div>
+        <div class="precio">$39.000</div>
+        <p>Video de hasta 1 minuto, vertical. Motion graphics, color, diseño sonoro y transiciones.</p>
+      </div>
+      <div class="plan destacado">
+        <span class="cinta2">El que más piden</span>
+        <div class="nom">Paquete x10</div>
+        <div class="precio">$250.000 <small>· $25.000 c/u</small></div>
+        <p class="mini">Abono de $50.000 para arrancar.</p>
+        <p>Diez videos con el mismo nivel del plan Reel. Para quien publica seguido y necesita ritmo.</p>
+      </div>
+      <div class="plan">
+        <div class="nom">Sencillo</div>
+        <div class="precio">$18.000</div>
+        <p>Video de hasta 1 minuto, vertical. Cortes limpios, textos y música, sin tanto motion.</p>
+      </div>
+    </div>
+    <p class="nota"><b style="color:var(--acento2)">Entrega express hasta el mismo día.</b></p>
+    <p class="nota">¿Necesitas algo distinto — video musical, horizontal para YouTube, manejo de redes? Escríbeme y lo cotizamos.</p>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="env">
+    <div class="etiq">Proceso</div>
+    <h2 class="titulo">Cómo <em>trabajamos</em>.</h2>
+    <p class="sub">Sencillo y sin vueltas. Así es de principio a fin.</p>
+    <div class="pasos">
+      <div class="paso"><span class="n">1</span><div><b>Te creo una carpeta</b><span>Un Drive tuyo donde subes todo el material que quieres que lleve el video.</span></div></div>
+      <div class="paso"><span class="n">2</span><div><b>Me cuentas la idea</b><span>Por WhatsApp me dices qué quieres transmitir. Un audio basta.</span></div></div>
+      <div class="paso"><span class="n">3</span><div><b>Abonas para arrancar</b><span>$9.000 en el Sencillo, $15.000 en el Reel y $50.000 en el paquete de 10. El resto va contra entrega.</span></div></div>
+      <div class="paso"><span class="n">4</span><div><b>Te entrego en 2 días</b><span>Máximo. Casi siempre antes. Entrega express hasta el mismo día.</span></div></div>
+      <div class="paso"><span class="n">5</span><div><b>Pides hasta 3 cambios</b><span>Sin costo y sin mala cara. Hasta que quede como lo pensaste.</span></div></div>
+      <div class="paso"><span class="n">6</span><div><b>Das el visto bueno</b><span>Y ahí sí consignas el saldo. Nunca antes.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="rubros">
+  <div class="cinta">
+    <span>Marcas personales</span><span>Restaurantes</span><span>Gimnasios</span><span>Comercios</span><span>Artistas</span><span>Inmobiliaria</span><span>Clínicas</span>
+    <span>Marcas personales</span><span>Restaurantes</span><span>Gimnasios</span><span>Comercios</span><span>Artistas</span><span>Inmobiliaria</span><span>Clínicas</span>
+  </div>
+</div>
+
+<section>
+  <div class="env">
+    <div class="cierre">
+      <h2>¿Tienes el material?<br>Yo pongo el resto.</h2>
+      <p>Cuéntame qué quieres lograr y te digo qué le queda mejor.</p>
+      <a class="btn p" href="https://wa.me/573124769544?text=Dani%2C%20ya%20vi%20tu%20portafolio%20y%20quiero%20que%20trabajemos%20juntos%2C%20dime%20el%20paso%20a%20seguir" target="_blank" rel="noopener">Quiero mi video</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="env pieflex">
+    <div style="font-weight:700;color:var(--suave)">Creativo.ai · Edición de video</div>
+    <div>Bogotá, Colombia · WhatsApp +57 312 4769544</div>
+  </div>
+</footer>
+
+<div class="fija">
+  <a class="btn p" href="https://wa.me/573124769544?text=Dani%2C%20ya%20vi%20tu%20portafolio%20y%20quiero%20que%20trabajemos%20juntos%2C%20dime%20el%20paso%20a%20seguir" target="_blank" rel="noopener">Quiero mi video</a>
+</div>
+
+<script>
+  // Cupos: al verse en pantalla sube hasta el numero real, sin pasar por 0; sin JS queda en su valor final.
+  (function () {
+    var n = document.querySelector('[data-cupos]');
+    if (!n || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var fin = +n.dataset.cupos;
+    var obs = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      obs.disconnect();
+      var ini = performance.now();
+      (function paso(t) {
+        var p = Math.max(Math.min((t - ini) / 900, 1), 0);
+        n.textContent = Math.max(1, Math.round(fin * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(paso);
+      })(ini);
+    }, { threshold: .6 });
+    obs.observe(n);
+  })();
+  // La portada pesa 25 KB; el video solo se descarga si lo tocan.
+  document.querySelectorAll('.pieza').forEach(function (pieza) {
+    pieza.addEventListener('click', function () {
+      if (pieza.classList.contains('sonando')) return;
+      document.querySelectorAll('.pieza.sonando').forEach(function (otra) {
+        otra.classList.remove('sonando');
+        var v = otra.querySelector('video');
+        if (v) { v.pause(); v.remove(); }
+      });
+      var video = document.createElement('video');
+      video.src = pieza.dataset.video;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      pieza.querySelector('.lienzo').appendChild(video);
+      pieza.classList.add('sonando');
+      video.play().catch(function () {});
+    });
+  });
+</script>
+</body>
+</html>
